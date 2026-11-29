@@ -1,7 +1,7 @@
 # CampusFest Delhi NCR — Growth Command Center
 
 **RISA Labs Growth APM Assignment · Challenge A: Attendee Growth**  
-Prepared for **Yash Baheti · 23155126 · Mining Engineering · IIT (BHU), Varanasi**
+Prepared by **Yash Baheti · Roll NO : 23155126 · Mining Engineering · IIT (BHU), Varanasi**
 
 A deployable web demo with an attendee analytics dashboard, editable growth-bet budgets, campaign performance, task management, and an embedded data-grounded growth copilot.
 
