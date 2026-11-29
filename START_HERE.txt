@@ -1,0 +1,44 @@
+YASH — START HERE
+
+1) Download and extract risa-growth-command-center.zip.
+
+2) FASTEST DEMO: Double-click index.html inside the extracted folder.
+   The dashboard, scenario editor, task manager and local analytics copilot work in the browser.
+   Budget/task changes save in that browser.
+
+3) BETTER LOCAL DEMO (recommended): Install/use Node.js 18+, open PowerShell in this folder and run:
+      node server.js
+   Then open http://localhost:3000
+
+4) OPTIONAL REAL GEMINI CHAT:
+   Get a Gemini API key from Google AI Studio, then in PowerShell:
+      $env:GEMINI_API_KEY="YOUR_KEY"
+      node server.js
+   Never put the key into app.js or GitHub. Gemini is not active until the key is set.
+
+5) GITHUB:
+   Create an empty repository, then run in this folder:
+      git init
+      git add .
+      git commit -m "Build RISA attendee growth command center"
+      git branch -M main
+      git remote add origin https://github.com/YOUR-USERNAME/risa-growth-command-center.git
+      git push -u origin main
+   Replace YOUR-USERNAME and the repository URL. Do NOT upload the original Excel workbook.
+
+6) VERCEL:
+   Import the GitHub repo in Vercel. Add GEMINI_API_KEY in Project Settings → Environment Variables and redeploy.
+   You get a public deployment URL after Vercel finishes. I have not deployed it because I do not have access to your GitHub/Vercel accounts.
+
+7) OPTIONAL SUPABASE:
+   Read the Supabase section in README.md. This is required only for shared cloud sync; local browser storage already persists after refresh.
+
+FILES:
+- README.md: project setup, GitHub/Vercel deployment, data methodology and limitations.
+- SUPPORTING_ANALYSIS.md: key calculations, five bets and operating thresholds.
+- SPEAKER_NOTES.md: three slide scripts and likely reviewer questions.
+
+IMPORTANT HONESTY POINT:
+- Without GEMINI_API_KEY, the copilot uses deterministic rules and real workspace data, not an LLM.
+- The proposed attendee model is a scenario, not a guarantee.
+- The source attendee workbook is synthetic and is intentionally not included in the ZIP.

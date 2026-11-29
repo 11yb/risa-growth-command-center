@@ -1,0 +1,13 @@
+{
+  "name": "campusfest-growth-command-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Attendee growth dashboard, campaign/task manager and data-grounded copilot for the RISA Labs Growth APM assignment.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node smoke-check.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

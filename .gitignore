@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
+Thumbs.db
+# Never commit the original attendee workbook or person-level records.
+*.xlsx
+*.xls
+*.csv

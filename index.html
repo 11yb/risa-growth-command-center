@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="CampusFest Delhi NCR growth command center – attendee funnel, campaign planning, task management and data-grounded AI copilot." />
+  <title>CampusFest | Growth Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="data/seed-data.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">C</div><div><b>CampusFest</b><span>GROWTH COMMAND CENTER</span></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-item" data-view="campaigns"><span class="nav-icon">⌁</span>Campaigns</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon">☷</span>Tasks & execution <span class="nav-count" id="taskNavCount">5</span></button>
+        <button class="nav-item" data-view="copilot"><span class="nav-icon">✳</span>AI growth analyst <span class="live-dot"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="source-card"><div class="source-card-icon">✓</div><div><b>Source data loaded</b><span>Attendee dataset · anonymized aggregates</span></div></div>
+        <div class="user-card"><div class="avatar">YB</div><div><b>Yash Baheti</b><span>IIT (BHU), Varanasi</span></div><button class="more-button" title="Workspace details">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb">Growth <span>/</span> <b id="breadcrumbCurrent">Overview</b></div>
+        <div class="topbar-right"><span class="demo-pill" id="syncStatus"><i></i> LOCAL SAVE</span><button class="icon-button" id="resetDemo" title="Reset demo data">↺</button><div class="top-avatar">YB</div></div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">MONDAY, 30 NOVEMBER 2026 <span class="heading-dot">•</span> ATTENDEE GROWTH</div><h1>Growth command center</h1><p>One view of the funnel, campaign efficiency and the next best action.</p></div>
+          <div class="heading-actions"><label class="target-select-label" for="targetMode">SCENARIO</label><select id="targetMode" class="select-control"><option value="base">Base case · 2,503</option><option value="stretch">Stretch · 2,801</option></select><button class="primary-button" data-goto="campaigns">Manage growth bets <span>↗</span></button></div>
+        </div>
+        <div class="alert-strip"><div class="alert-symbol">↗</div><div><b>2025 baseline loaded.</b> Historical campaign data shows referrals, organic search and college partnerships at ₹69–₹81 per attributed attendee; paid social and creators were ₹274–₹337.</div><button data-goto="campaigns">Review channels <span>→</span></button></div>
+
+        <div class="section-row"><div><h2>Performance snapshot</h2><span class="muted-small">Historical actuals compared with next-edition scenario</span></div><span class="updated-tag"><i></i> DATASET BASELINE · 2025</span></div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>UNIQUE VERIFIED ATTENDEES</span><span class="kpi-icon mint">♟</span></div><div class="kpi-value" id="kpiAttendees">2,050</div><div class="kpi-foot"><span class="positive">+22.1%</span> base target vs 2025 <div class="mini-spark mint-spark"><i style="height:25%"></i><i style="height:37%"></i><i style="height:31%"></i><i style="height:54%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:86%"></i></div></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>IDENTIFIED → REGISTRATION</span><span class="kpi-icon blue">◎</span></div><div class="kpi-value" id="kpiRegisterRate">78.3%</div><div class="kpi-foot">2,840 of 3,625 external people <div class="mini-track"><i style="width:78.3%"></i></div></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>MARKETING SPEND</span><span class="kpi-icon amber">₹</span></div><div class="kpi-value" id="kpiSpend">₹2.74L</div><div class="kpi-foot">91.3% of ₹3.00L historical budget <div class="mini-track amber-track"><i style="width:91.3%"></i></div></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>COST PER ATTENDEE</span><span class="kpi-icon violet">⌖</span></div><div class="kpi-value" id="kpiCpa">₹134</div><div class="kpi-foot"><span class="positive">−10.4%</span> planned base vs 2025 <div class="mini-spark violet-spark"><i style="height:90%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:30%"></i></div></div></article>
+        </div>
+
+        <div class="main-grid">
+          <article class="panel funnel-panel">
+            <div class="panel-heading"><div><h3>Attendee growth funnel</h3><p>From discoverability to verified attendance</p></div><span class="small-badge">HISTORICAL ACTUAL</span></div>
+            <div class="funnel-layout"><div class="funnel-bars" id="funnelBars"></div><div class="funnel-side"><div class="target-progress-head"><span id="targetProgressLabel">BASE TARGET PROGRESS</span><b id="targetProgressText">82%</b></div><div class="target-progress"><i id="targetProgressBar" style="width:82%"></i></div><div class="target-numbers"><b id="targetNumber">2,503</b><span>target attendees</span></div><div class="gap-note"><span class="gap-icon">↗</span><div><b id="gapToTarget">453 to go</b><span>additional attendees required</span></div></div><div class="funnel-note">Overall show-up rate: <b>72.2%</b> (2,050 ÷ 2,840). Reach and landing sessions are summed platform events, not globally unique people.</div></div></div>
+            <div class="panel-footnote">External people only · Stable IDs used for deduplication · Attendee = distinct person with admitted + verified check-in.</div>
+          </article>
+          <article class="panel insight-panel">
+            <div class="panel-heading"><div><h3>What the data is telling us</h3><p>Signals to act on</p></div><span class="sparkle">✳</span></div>
+            <div class="insight-item"><div class="insight-number green-bg">01</div><div><b>Peer-led channels win on efficiency</b><p>Student referrals delivered at ₹69 per attributed attendee, the lowest among tracked channels.</p><button data-goto="campaigns">Explore channel mix →</button></div></div>
+            <div class="insight-item"><div class="insight-number orange-bg">02</div><div><b>Paid reach is not translating to attendance</b><p>Paid social and creator partnerships show 50% attendance, against 78–86% for several peer channels.</p><button data-goto="campaigns">See campaign detail →</button></div></div>
+            <div class="insight-item"><div class="insight-number blue-bg">03</div><div><b>Protect the show-up moment</b><p>A 10% holdout lets the team measure whether reconfirmation reminders create incremental verified attendance.</p><button data-goto="tasks">Review execution plan →</button></div></div>
+          </article>
+        </div>
+
+        <div class="lower-grid">
+          <article class="panel chart-panel"><div class="panel-heading"><div><h3>Campaign efficiency</h3><p>Historical cost per attributed verified attendee</p></div><span class="chart-legend"><i class="legend-green"></i>Scale ≤ ₹100 <i class="legend-amber"></i>Fix ₹100–240 <i class="legend-red"></i>Stop &gt; ₹240</span></div><div class="horizontal-chart" id="efficiencyChart"></div><div class="panel-footnote">Spend is from campaign activity; attendees are distinct verified external people attributed by campaign ID. 125 attendees had no campaign attribution.</div></article>
+          <article class="panel budget-panel"><div class="panel-heading"><div><h3>Next-edition budget plan</h3><p>Proposed allocation · editable in Campaigns</p></div><span class="budget-total" id="budgetTotal">₹3.00L</span></div><div class="budget-visual"><div class="donut" id="budgetDonut"><div><b id="budgetCenter">₹3.0L</b><span>planned budget</span></div></div><div class="budget-legend" id="budgetLegend"></div></div><div class="reserve-line"><span>Contingency reserve</span><b id="reserveAmount">₹32,000</b></div><button class="secondary-button full-width" data-goto="campaigns">Adjust allocation <span>→</span></button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-campaigns">
+        <div class="page-heading"><div><div class="eyebrow">GROWTH LEVERS <span class="heading-dot">•</span> HISTORICAL + PLAN</div><h1>Campaigns & budget</h1><p>Compare the 2025 channel evidence, then manage the next-edition bets.</p></div><div class="heading-actions"><button class="primary-button" id="addBetBtn">＋ Add growth bet</button></div></div>
+        <div class="section-row"><div><h2>Historical campaign performance</h2><span class="muted-small">2025 source data · attributed unique attendees</span></div><span class="small-badge">7 CHANNELS</span></div>
+        <article class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>CAMPAIGN</th><th>SPEND</th><th>REGISTRATIONS</th><th>ATTENDEES</th><th>SHOW RATE</th><th>COST / ATTENDEE</th><th>DECISION</th></tr></thead><tbody id="historicalCampaignRows"></tbody></table></div><div class="panel-footnote">Historical registration totals include 40 registrations without campaign attribution; 125 unique external attendees were also unattributed. Do not allocate these people to a channel.</div></article>
+        <div class="section-row section-spaced"><div><h2>Next-edition growth bets</h2><span class="muted-small">Update budgets to run a directional what-if scenario</span></div><div class="budget-summary"><span>Allocated</span><b id="allocatedBudget">₹3,00,000</b><span class="budget-cap">of ₹3,00,000 base cap</span></div></div>
+        <article class="panel bet-panel"><div class="table-scroll"><table><thead><tr><th>GROWTH BET</th><th>OWNER</th><th>PROPOSED BUDGET</th><th>MODELLED CONTRIBUTION</th><th>STATUS</th><th></th></tr></thead><tbody id="growthBetRows"></tbody></table></div><div class="panel-footnote">Contribution values reproduce the submitted strategy bridge. Budget sensitivity is a directional linear scenario, not a causal forecast; validate with pilots and holdouts.</div></article>
+        <div class="scenario-strip"><div><span class="eyebrow">LIVE SCENARIO MODEL</span><h3 id="scenarioAttendees">2,503 projected attendees</h3><p id="scenarioText">Base scenario at current planned budget.</p></div><div class="scenario-metric"><span>Planned spend</span><b id="scenarioSpend">₹3.00L</b></div><div class="scenario-metric"><span>Cost / projected attendee</span><b id="scenarioCpa">₹120</b></div><div class="scenario-metric"><span>Gap to base target</span><b id="scenarioGap">0</b></div></div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><div class="eyebrow">EXECUTION TRACKER <span class="heading-dot">•</span> OWNERSHIP</div><h1>Tasks & execution</h1><p>Turn growth decisions into owned work with deadlines and status.</p></div><div class="heading-actions"><button class="primary-button" id="addTaskBtn">＋ Create task</button></div></div>
+        <div class="task-summary-grid" id="taskSummary"></div>
+        <div class="task-toolbar"><div class="filter-pills"><button class="filter-pill selected" data-filter="All">All tasks</button><button class="filter-pill" data-filter="In progress">In progress</button><button class="filter-pill" data-filter="Not started">Not started</button><button class="filter-pill" data-filter="Done">Done</button></div><span class="muted-small" id="taskCount">5 tasks</span></div>
+        <article class="panel task-panel"><div id="taskList"></div></article>
+      </section>
+
+      <section class="view" id="view-copilot">
+        <div class="page-heading"><div><div class="eyebrow">DECISION SUPPORT <span class="heading-dot">•</span> DATA-GROUNDED</div><h1>AI growth analyst</h1><p>Ask questions about the current funnel, campaigns, budgets and tasks.</p></div><div class="heading-actions"><span class="demo-pill"><i></i> DATA CONNECTED</span></div></div>
+        <div class="copilot-layout">
+          <article class="panel chat-panel"><div class="chat-header"><div class="chat-avatar">✳</div><div><b>Growth Copilot</b><span><i class="online-dot"></i> Uses live workspace state</span></div><button id="clearChat" class="icon-button">↺</button></div><div class="chat-messages" id="chatMessages"><div class="message assistant"><div class="message-avatar">✳</div><div class="message-bubble"><b>Hi Yash, I'm your Growth Copilot.</b><p>I can inspect the attendee funnel, compare campaign efficiency, run budget scenarios and help turn recommendations into tasks. My answers are grounded in the current workspace data.</p><span class="message-time">READY · CAMPUSFEST ATTENDEE GROWTH</span></div></div></div><div class="suggestion-row"><button class="suggestion" data-prompt="Which campaign has the lowest cost per actual attendee?">Best cost per attendee</button><button class="suggestion" data-prompt="How many more attendees do we need to reach the base target?">Gap to target</button><button class="suggestion" data-prompt="Which campaigns should we scale or stop?">Scale or stop?</button><button class="suggestion" data-prompt="What should the team prioritize next?">Next best action</button></div><form id="chatForm" class="chat-input-row"><input id="chatInput" autocomplete="off" placeholder="Ask about campaigns, conversion, budget or execution…" /><button type="submit" class="send-button">↑</button></form><div class="chat-disclaimer">AI responses are recommendations, not approvals. Review evidence and confirm any task before it is saved.</div></article>
+          <aside class="copilot-side"><article class="panel context-panel"><div class="panel-heading"><div><h3>Workspace context</h3><p>Numbers available to the copilot</p></div><span class="sparkle">✳</span></div><div class="context-row"><span>Verified attendees</span><b>2,050</b></div><div class="context-row"><span>Registrations</span><b>2,840</b></div><div class="context-row"><span>Historical spend</span><b>₹2.74L</b></div><div class="context-row"><span>Base target</span><b>2,503</b></div><div class="context-row"><span>Growth bets</span><b id="contextBetCount">7</b></div></article><article class="panel quick-actions"><h3>Copilot can help with</h3><button data-prompt="Compare all campaigns by cost per attributed attendee and show rate.">↗ Compare campaign efficiency</button><button data-prompt="Simulate increasing the referral engine budget by ₹10,000. What changes?">◎ Run a budget what-if</button><button data-prompt="Create a task to pilot the referral reward A/B test, with an owner and due date.">＋ Turn recommendation into task</button></article><article class="panel guardrail-card"><div class="guardrail-icon">ⓘ</div><div><b>Evidence before action</b><p>The copilot separates source facts from assumptions. It will say when the dataset cannot answer a question, and it asks before creating a task.</p></div></article></aside>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>CampusFest Growth Command Center · RISA Labs Growth APM assignment demo</span><span>Source: supplied synthetic CampusFest 2025 attendee workbook · aggregated / anonymized</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><span class="eyebrow">WORKSPACE UPDATE</span><h2 id="modalTitle">Add item</h2></div><button class="icon-button" id="closeModal">×</button></div><form id="modalForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save changes</button></div></form></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
